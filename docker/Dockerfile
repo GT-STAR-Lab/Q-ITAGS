@@ -155,6 +155,14 @@ RUN git clone --depth 1 --branch main --single-branch https://github.com/andreas
     cmake --install cppcoro/build &&\
     rm -rf cppcoro
 
+# Install concurrencpp (header-only C++20 library)
+RUN git clone --depth=1 https://github.com/David-Haim/concurrencpp.git /tmp/concurrencpp && \
+    mkdir -p /tmp/concurrencpp/build && \
+    cd /tmp/concurrencpp/build && \
+    cmake .. -DCMAKE_INSTALL_PREFIX=/usr/local && \
+    cmake --build . --target install && \
+    rm -rf /tmp/concurrencpp
+
 ENV GUROBI_INSTALL /opt/gurobi
 ENV GUROBI_HOME $GUROBI_INSTALL/linux64
 ENV PATH $PATH:$GUROBI_HOME/bin
