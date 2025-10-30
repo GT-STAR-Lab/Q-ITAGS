@@ -58,6 +58,7 @@ namespace grstapse
         {
             //! \see TimeExtendedTaskAllocationQualityBase
             e_tetaq = 0,
+            e_tetam, // used in Q-ITAGS
             /*!
              * \see NormalizedSchedulerQualityBase
              * \see NsqWithFailureReasonsBase
@@ -66,22 +67,24 @@ namespace grstapse
             //! \see AllocationPercentageRemaining
             e_apr
         };
-        HeuristicOptions heuristic = HeuristicOptions::e_tetaq;
+        HeuristicOptions heuristic = HeuristicOptions::e_tetam;
         float alpha                = 0.5;  //!< Only used when heuristic == e_tetaq
 
         //! The options for the goal check
         enum class GoalCheckOptions : uint8_t
         {
             //! \see ZeroAprCheck
-            e_zero_apr = 0
+            e_zero_apr = 0,
+            e_zero_pos
         };
-        GoalCheckOptions goal_check = GoalCheckOptions::e_zero_apr;
+//        GoalCheckOptions goal_check = GoalCheckOptions::e_zero_apr;
+        GoalCheckOptions goal_check = GoalCheckOptions::e_zero_pos;
 
         //! The options for the successor generator
         enum class SuccessorGeneratorOptions : uint8_t
         {
             //! \see IncrementalAllocationGenerator
-            e_increment = 0
+            e_increment = 0,
         };
         SuccessorGeneratorOptions successor_generator = SuccessorGeneratorOptions::e_increment;
 
@@ -105,7 +108,8 @@ namespace grstapse
             //! \see ItagsPreviousFailurePruningMethod
             e_previous_failure_reason
         };
-        std::set<PrepruningMethodOptions> prepruning = {PrepruningMethodOptions::e_no_trait_improvement};
+//        std::set<PrepruningMethodOptions> prepruning = {PrepruningMethodOptions::e_no_trait_improvement};
+        std::set<PrepruningMethodOptions> prepruning = {};
 
         //! The command line argument options for the postpruning methods
         enum class PostpruningMethodOptions : uint8_t
@@ -113,9 +117,10 @@ namespace grstapse
             //! \see NullPruningMethod
             e_null = 0
         };
-        std::set<PostpruningMethodOptions> postpruning = {PostpruningMethodOptions::e_null};
+//        std::set<PostpruningMethodOptions> postpruning = {PostpruningMethodOptions::e_null};
+        std::set<PostpruningMethodOptions> postpruning = {};
 
-        bool use_reverse = false;
+        bool use_reverse = true;
     };
 
 }  // namespace grstapse

@@ -41,16 +41,17 @@ namespace grstapse
         CLI::App app{"Incremental Task Allocation Graph Search", "itags"};
         app.formatter(std::make_shared<cli11_ext::CustomCliFormatter>());
 
-        app.set_version_flag("-v,--version", fmt::format("{0:s}\ngit hash: {1:s}", s_project_version, s_git_hash));
+//        app.set_version_flag("-v,--version", fmt::format("{0:s}\ngit hash: {1:s}", s_project_version, s_git_hash));
         addInputArguments(app);
         addOutputArguments(app);
 
-        CLI::Option* config = app.add_option("config-file",
+        CLI::Option* config = app.add_option("--config-file",
                                              m_json_config_filepath,
                                              "The filepath to the json file for building a custom ITAGS configuration")
                                   ->check(CLI::ExistingFile.description(""));
 
-        CLI::App* config_app = app.add_option_group("config")->excludes(config);
+//        CLI::App* config_app = app.add_option_group("config")->excludes(config);
+        CLI::App* config_app = app.add_option_group("config");
 
         // Setup Command Line Arguments
         addSchedulerArguments(*config_app);
@@ -87,14 +88,14 @@ namespace grstapse
 
     void ItagsCommandLineParser::addOutputArguments(CLI::App& app)
     {
-        app.add_option("output", m_solution_output_filepath, "The filepath to where the output json should be created")
+        app.add_option("--output", m_solution_output_filepath, "The filepath to where the output json should be created")
             ->required()
             ->check(CLI::NonexistentPath.description(""));
     }
 
     void ItagsCommandLineParser::addInputArguments(CLI::App& app)
     {
-        app.add_option("problem-input", m_problem_input_filepath, "The filepath to the problem inputs json")
+        app.add_option("--problem-input", m_problem_input_filepath, "The filepath to the problem inputs json")
             ->required()
             ->check(CLI::ExistingFile.description(""));
     }
@@ -110,7 +111,12 @@ namespace grstapse
               {ItagsBuilderOptions::SchedulerOptions::e_monolithic_stochastic_milp, "Monolithic Stochastic MILP"},
               {ItagsBuilderOptions::SchedulerOptions::e_benders_stochastic_milp, "Benders Stochastic MILP"},
               {ItagsBuilderOptions::SchedulerOptions::e_benders_parallel_stochastic_milp,
-               "Benders Parallel Stochastic MILP"}}});
+               "Benders Parallel Stochastic MILP"},
+              {ItagsBuilderOptions::SchedulerOptions::e_heuristic_approximation_stochastic_milp,
+               "Heuristic Approximation Stochastic MILP"},
+              {ItagsBuilderOptions::SchedulerOptions::e_gnn_heuristic_approximation_stochastic_milp,
+               "GNN Heuristic Approximation Stochastic MILP"}
+             }});
     }
 
     void ItagsCommandLineParser::addHeuristicArguments(CLI::App& app)
@@ -120,12 +126,16 @@ namespace grstapse
             "Heuristic",
             "The algorithm to use to estimate a node's distance to the goal",
             {{ItagsBuilderOptions::HeuristicOptions::e_tetaq, "Time-Extended Task Allocation Quality (TETAQ)"},
+             {ItagsBuilderOptions::HeuristicOptions::e_tetam, "Time-Extended Task Allocation Metric (TETAM)"},
              {ItagsBuilderOptions::HeuristicOptions::e_apr, "Allocation Percentage Remaining (APR)"},
              {ItagsBuilderOptions::HeuristicOptions::e_nsq, "Normalized Schedule Quality (NSQ)"}},
         };
+//        parameters.addExtraArgument(
+//            ItagsBuilderOptions::HeuristicOptions::e_tetaq,
+//            {"--alpha", m_builder_options.alpha, "The alpha parameter for TETAQ's linear combination"});
         parameters.addExtraArgument(
-            ItagsBuilderOptions::HeuristicOptions::e_tetaq,
-            {"--alpha", m_builder_options.alpha, "The alpha parameter for TETAQ's linear combination"});
+                ItagsBuilderOptions::HeuristicOptions::e_tetam,
+                {"--alpha", m_builder_options.alpha, "The alpha parameter for TETAM's linear combination"});
         cli11_ext::createEnumArgument(app, std::move(parameters));
     }
 
@@ -136,12 +146,13 @@ namespace grstapse
             {m_builder_options.goal_check,
              "Goal Check",
              "The algorithm to use to check if a search node is the goal",
-             {{ItagsBuilderOptions::GoalCheckOptions::e_zero_apr,
-               "A node is considered the goal when its APR value is 0"}}});
+             {{ItagsBuilderOptions::GoalCheckOptions::e_zero_apr, "A node is considered the goal when its APR value is 0"},
+              {ItagsBuilderOptions::GoalCheckOptions::e_zero_pos, "A node is considered the goal when its POS value is 0"}
+              }});
     }
 
     void ItagsCommandLineParser::addSuccessorGeneratorArguments(CLI::App& app)
-    {
+    { /// TODO: Add e_decrement
         cli11_ext::createEnumArgument<ItagsBuilderOptions::SuccessorGeneratorOptions>(
             app,
             {m_builder_options.successor_generator,

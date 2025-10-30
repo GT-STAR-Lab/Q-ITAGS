@@ -28,6 +28,7 @@
 #include <memory>
 #include <set>
 #include <vector>
+#include <iostream>
 // Local
 #include "grstapse/common/mutable_priority_queue/mutable_priority_queue.hpp"
 #include "grstapse/common/search/best_first_search_functors.hpp"
@@ -36,6 +37,7 @@
 #include "grstapse/common/utilities/logger.hpp"
 #include "grstapse/common/utilities/time_keeper.hpp"
 #include "grstapse/parameters/parameters_base.hpp"
+#include "grstapse/task_allocation/itags/incremental_task_allocation_node.hpp"
 // endregion
 
 namespace grstapse
@@ -101,12 +103,23 @@ namespace grstapse
         SearchResults<SearchNode, SearchStatistics> searchFromNode(const std::shared_ptr<SearchNode>& root) override
         {
             assert(root);
+            auto tmp_root = std::dynamic_pointer_cast<IncrementalTaskAllocationNode>(root);
+            std::cout << "Root allocation matrix: " << std::endl;
+            std::cout << tmp_root->allocation() << std::endl;
             evaluateNode(root);
             Base_::m_statistics->incrementNodesGenerated();
             m_open.push(m_memoization->operator()(root), root);
 
-            const bool has_prepruning  = m_prepruning_method != nullptr;
-            const bool has_postpruning = m_postpruning_method != nullptr;
+            bool has_prepruning, has_postpruning;
+            if (auto pre_method = std::dynamic_pointer_cast<NullPruningMethod<SearchNode>>(m_prepruning_method))
+            {
+                has_prepruning = false;
+            } else has_prepruning = true;
+            if (auto post_method = std::dynamic_pointer_cast<NullPruningMethod<SearchNode>>(m_postpruning_method))
+            {
+                has_postpruning = false;
+            } else has_postpruning = true;
+            std::cout << "has_prepruning: " << has_prepruning << ", has_postpruning: " << has_postpruning << std::endl;
 
             const bool has_timeout       = Base_::m_parameters->template get<bool>(constants::k_has_timeout);
             const std::string timer_name = Base_::m_parameters->template get<std::string>(constants::k_timer_name);

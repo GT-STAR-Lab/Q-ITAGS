@@ -1,0 +1,28 @@
+{
+  "scheduler": "e_deterministic_milp",
+  "heuristic": "e_tetaq",
+  "goal_check": "e_zero_apr",
+  "successor_generator": "e_increment",
+  "memoization": "e_null",
+  "prepruning": ["e_null"],
+  "postpruning": ["e_null"],
+  "alpha": 0.5,
+  "scheduler_parameters":   {
+    "config_type":                           "DeterministicMilpSchedulerParameters",
+    "scheduler_type":                        "milp",
+    "milp_scheduler_type":                   "deterministic",
+    "timeout":                               5.0,
+    "milp_timeout":                          5.0,
+    "threads":                               0,
+    "compute_transition_duration_heuristic": false
+  },
+  "itags_parameters":       {
+    "config_type":       "BestFirstSearchParameters",
+    "has_timeout":       false,
+    "timeout":           30.0,
+    "timer_name":        "itags",
+    "prune_before_eval": true,
+    "save_pruned_nodes": false,
+    "save_closed_nodes": false
+  }
+}

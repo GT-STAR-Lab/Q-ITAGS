@@ -143,6 +143,6 @@ namespace grstapse
         }
 
         // Creates null json
-        return nullptr;
+        return nullptr; // TODO: Is it correct to return nullptr?
     }
 }  // namespace grstapse
