@@ -304,9 +304,10 @@ namespace nlohmann
                     grstaps_problem_inputs->m_robot_traits_matrix_reduction =
                         std::make_shared<const grstapse::RobotTraitsMatrixReduction>();
                 }
+                auto scheduler_param = j.at(grstapse::constants::k_scheduler_parameters);
                 grstaps_problem_inputs->m_scheduler_parameters =
                     grstapse::ParametersFactory::instance().create(grstapse::ParametersFactory::Type::e_scheduler,
-                                                                   j.at(grstapse::constants::k_scheduler_parameters));
+                                                                   scheduler_param);
                 // MP parameters are loaded up above
             }
             problem_inputs->m_grstaps_problem_inputs = grstaps_problem_inputs;

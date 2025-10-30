@@ -32,6 +32,7 @@
 #include "grstapse/task_allocation/itags/itags.hpp"
 #include "grstapse/task_allocation/itags/itags_builder_options.hpp"
 #include "grstapse/task_allocation/itags/itags_previous_failure_pruning_method.hpp"
+#include "grstapse/task_allocation/itags/normalized_allocation_quality.hpp"
 
 namespace grstapse
 {
@@ -233,6 +234,34 @@ namespace grstapse
         std::shared_ptr<HeuristicBase<IncrementalTaskAllocationNode>> heuristic;
         switch(m_builder_options.heuristic)
         {
+            case ItagsBuilderOptions::HeuristicOptions::e_tetam:
+            {
+                if(previous_failure_pruning_method)
+                {
+                    auto naq = std::make_shared<NormalizedAllocationQuality>(problem_inputs);
+                    auto pos = std::make_shared<PercentOverSchedule>(
+                            problem_inputs,
+                            create_scheduler_function,
+                            [previous_failure_pruning_method](const std::shared_ptr<const SchedulerResult>& result)
+                            {
+                                previous_failure_pruning_method->addFailureReason(result->failureReason());
+                            });
+                    heuristic = std::make_shared<TimeExtendedTaskAllocationMetric>(problem_inputs,
+                                                                                    m_builder_options.alpha,
+                                                                                    naq,
+                                                                                    pos);
+                }
+                else
+                {
+                    auto naq = std::make_shared<NormalizedAllocationQuality>(problem_inputs);
+                    auto pos  = std::make_shared<PercentOverSchedule>(problem_inputs, create_scheduler_function);
+                    heuristic = std::make_shared<TimeExtendedTaskAllocationMetric>(problem_inputs,
+                                                                                    m_builder_options.alpha,
+                                                                                    naq,
+                                                                                    pos);
+                }
+                break;
+            }
             case ItagsBuilderOptions::HeuristicOptions::e_tetaq:
             {
                 if(previous_failure_pruning_method)
@@ -314,6 +343,11 @@ namespace grstapse
             case ItagsBuilderOptions::GoalCheckOptions::e_zero_apr:
             {
                 goal_check = std::make_shared<ZeroAprCheck>(problem_inputs);
+                break;
+            }
+            case ItagsBuilderOptions::GoalCheckOptions::e_zero_pos:
+            {
+                goal_check = std::make_shared<ZeroPosCheck>(problem_inputs);
                 break;
             }
             default:

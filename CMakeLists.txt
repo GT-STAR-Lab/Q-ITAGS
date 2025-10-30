@@ -122,7 +122,7 @@ target_link_libraries(_${PROJECT_NAME}
         OpenMP::OpenMP_CXX
         robin_hood
         spdlog::spdlog
-        torch
+#        torch
         yaml-cpp
         concurrencpp::concurrencpp
 )
