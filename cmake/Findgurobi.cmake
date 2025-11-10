@@ -6,24 +6,21 @@ find_path(GUROBI_INCLUDE_DIRECTORY
         ${GUROBI_DIR}
         $ENV{GUROBI_HOME}
         /opt/gurobi/linux64
-        /opt/gurobi911/linux64
-        /opt/gurobi912/linux64
-        /opt/gurobi950/linux64
+        /opt/gurobi120/linux64
+        /opt/gurobi1203/linux64
         PATH_SUFFIXES
         include)
 
 find_library(GUROBI_LIBRARY
         NAMES
         gurobi
-        gurobi91
-        gurobi95
+        gurobi120
+        gurobi1203
         HINTS
         ${GUROBI_DIR}
         $ENV{GUROBI_HOME}
         /opt/gurobi/linux64
-        /opt/gurobi911/linux64
-        /opt/gurobi912/linux64
-        /opt/gurobi950/linux64
+        /opt/gurobi1203/linux64
         PATH_SUFFIXES
         lib)
 
@@ -34,9 +31,7 @@ find_library(GUROBI_CXX_LIBRARY
         ${GUROBI_DIR}
         $ENV{GUROBI_HOME}
         /opt/gurobi/linux64
-        /opt/gurobi911/linux64
-        /opt/gurobi912/linux64
-        /opt/gurobi950/linux64
+        /opt/gurobi1203/linux64
         PATH_SUFFIXES
         lib)
 
