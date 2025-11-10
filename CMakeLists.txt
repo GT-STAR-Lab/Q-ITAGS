@@ -56,7 +56,6 @@ set(PYTHON_EMBED_SCRIPTS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/python/embed" CACHE PA
 # include cmake modules
 include(CodeCoverage)
 
-
 find_package(pybind11 REQUIRED CONFIG)
 
 # Add external libraries
@@ -123,7 +122,7 @@ target_link_libraries(_${PROJECT_NAME}
         robin_hood
         spdlog::spdlog
 #        torch
-        yaml-cpp
+        yaml-cpp::yaml-cpp
         concurrencpp::concurrencpp
 )
 target_link_libraries(_${PROJECT_NAME}

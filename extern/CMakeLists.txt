@@ -33,10 +33,10 @@ if (NOT TARGET nlohmann_json::nlohmann_json)
 endif (NOT TARGET nlohmann_json::nlohmann_json)
 
 # Use yaml parsing
-if (NOT TARGET yaml-cpp)
+if (NOT TARGET yaml-cpp::yaml-cpp)
     find_package(yaml-cpp REQUIRED CONFIG)
-    set_target_properties(yaml-cpp PROPERTIES IMPORTED_GLOBAL ON)
-endif (NOT TARGET yaml-cpp)
+    set_target_properties(yaml-cpp::yaml-cpp PROPERTIES IMPORTED_GLOBAL ON)
+endif (NOT TARGET yaml-cpp::yaml-cpp)
 
 # Use: Mixed-Integer Linear Programming Solver
 if (NOT TARGET gurobi)
