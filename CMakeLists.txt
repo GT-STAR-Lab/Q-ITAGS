@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(grstapse
         VERSION 4.0.1
-        DESCRIPTION "Graphically Recursive Simultaneous Task Allocation, Planning, Scheduling, and Execution"
+        DESCRIPTION "Quality Optimized Multi-Robot Task Allocation"
         LANGUAGES CXX)
 message("Building ${PROJECT_NAME}...")
 
@@ -94,8 +94,11 @@ find_package(
         Python COMPONENTS Interpreter Development REQUIRED
 )
 
+#add_compile_definitions(MODEL_ROOT_DIR="/tmp/quality-optimized-mrta/models/")
+
 # Create library
-add_library(_${PROJECT_NAME} STATIC)
+add_library(_${PROJECT_NAME} STATIC
+        include/grstapse/common/function/gaussian_process.hpp)
 target_sources(_${PROJECT_NAME}
         PUBLIC
         ${HEADERS}
