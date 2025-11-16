@@ -76,7 +76,7 @@ namespace grstapse
         nlohmann::json j;
         fin >> j;
         auto problem_inputs = j.get<std::shared_ptr<ItagsProblemInputs>>();
-
+        std::cout << problem_inputs << std::endl;
         // Build ITAGS, run, and write output
         ItagsBuilder builder(m_builder_options);
         std::shared_ptr<Itags> itags = builder.build(problem_inputs);
@@ -89,8 +89,8 @@ namespace grstapse
     void ItagsCommandLineParser::addOutputArguments(CLI::App& app)
     {
         app.add_option("--output", m_solution_output_filepath, "The filepath to where the output json should be created")
-            ->required()
-            ->check(CLI::NonexistentPath.description(""));
+            ->required();
+            // ->check(CLI::NonexistentPath.description(""));
     }
 
     void ItagsCommandLineParser::addInputArguments(CLI::App& app)

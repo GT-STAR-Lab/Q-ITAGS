@@ -31,7 +31,7 @@ RUN python -m pip install --no-cache-dir --upgrade pip setuptools wheel
 
 # Core scientific stack & tools
 RUN python -m pip install --no-cache-dir \
-    gcovr ipython matplotlib networkx numpy pandas progress pygraphviz
+    gcovr ipython matplotlib networkx numpy pandas progress pygraphviz scikit-learn joblib
 
 # PyTorch with CUDA 13.0 (GPU build)
 RUN python -m pip install --no-cache-dir \
