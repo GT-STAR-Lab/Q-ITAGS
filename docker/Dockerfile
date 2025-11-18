@@ -38,6 +38,8 @@ RUN python -m pip install --no-cache-dir \
     torch torchvision torchaudio \
     --index-url https://download.pytorch.org/whl/cu130
 
+RUN python -m pip install --no-cache-dir git+https://github.com/modAL-python/modAL.git
+
 ##### C++ Packages
 # Eigen
 RUN ln -s /usr/include/eigen3/Eigen /usr/include/Eigen &&\

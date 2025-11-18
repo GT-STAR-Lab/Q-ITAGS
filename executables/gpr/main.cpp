@@ -1,3 +1,8 @@
+//
+// Created by jliu3103 on 11/16/25.
+//
+
+
 
 #include <filesystem>
 #include <grstapse/core.hpp>
@@ -16,13 +21,13 @@ int main(int argc, char** argv)
 {
     static py::scoped_interpreter guard{};
 
-    std::filesystem::path models_root = get_model_root();
+    // std::filesystem::path models_root = get_model_root();
 
-    std::filesystem::path model_path = models_root / "model_(30,4)_box.joblib";
+    std::filesystem::path model_path = "/tmp/quality-optimized-mrta/models/model_(30,4)_box.joblib";
 
     std::cout << "Resolved model path: " << model_path << std::endl;
 
-    GPRegressor gp(model_path.string());
+    grstapse::GPRegressor gp(model_path.string());
 
     std::vector<double> feat = {1.0, 0.5, 2.0, 0, 0.0, 1.0};
     std::vector<double> scores = gp.predict(feat);

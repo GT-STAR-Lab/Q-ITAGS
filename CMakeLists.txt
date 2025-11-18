@@ -98,7 +98,8 @@ find_package(
 
 # Create library
 add_library(_${PROJECT_NAME} STATIC
-        include/grstapse/common/function/gaussian_process.hpp)
+        include/grstapse/common/function/gaussian_process.hpp
+        src/common/function/gaussian_process.cpp)
 target_sources(_${PROJECT_NAME}
         PUBLIC
         ${HEADERS}
@@ -158,7 +159,7 @@ endif (BUILD_COVERAGE)
 #    add_dependencies(_${PROJECT_NAME} check_git)
 #endif (MASTER_PROJECT)
 
-# Build documentation
+## Build documentation
 if (BUILD_DOCUMENTATION)
     add_subdirectory(docs)
 endif (BUILD_DOCUMENTATION)
@@ -168,12 +169,12 @@ if (BUILD_UNITTESTS)
     add_subdirectory(tests)
 endif (BUILD_UNITTESTS)
 
-# Build executables
+## Build executables
 if (BUILD_EXECUTABLES)
     add_subdirectory(executables)
 endif (BUILD_EXECUTABLES)
-
-# Build the python wrappers/interfaces
-if (BUILD_PYTHON_WRAPPER)
-    add_subdirectory(python)
-endif (BUILD_PYTHON_WRAPPER)
+#
+## Build the python wrappers/interfaces
+#if (BUILD_PYTHON_WRAPPER)
+#    add_subdirectory(python)
+#endif (BUILD_PYTHON_WRAPPER)

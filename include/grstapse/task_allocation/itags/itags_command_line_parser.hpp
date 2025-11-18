@@ -46,6 +46,7 @@ namespace grstapse
        protected:
         void addInputArguments(CLI::App& app);
         void addOutputArguments(CLI::App& app);
+        void addModelArguments(CLI::App& app);
         //! Adds the command line arguments for selecting the scheduler to use
         void addSchedulerArguments(CLI::App& app);
         //! Adds the command line arguments for selecting the heuristic to use
@@ -63,6 +64,7 @@ namespace grstapse
 
         std::string m_json_config_filepath;
         std::string m_problem_input_filepath;
+        std::string m_model_dir;
         std::string m_solution_output_filepath;
         ItagsBuilderOptions m_builder_options;
     };

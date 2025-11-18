@@ -24,6 +24,7 @@ foreach (SUBDIRECTORY ${SUBDIRECTORIES})
         file(GLOB EXECUTABLE_SOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${SUBDIRECTORY}/*.cpp)
 
         add_executable(${SUBDIRECTORY})
+
         target_sources(${SUBDIRECTORY}
                 PRIVATE
                 ${EXECUTABLE_HEADERS}

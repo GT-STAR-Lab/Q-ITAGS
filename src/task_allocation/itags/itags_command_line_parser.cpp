@@ -44,6 +44,7 @@ namespace grstapse
 //        app.set_version_flag("-v,--version", fmt::format("{0:s}\ngit hash: {1:s}", s_project_version, s_git_hash));
         addInputArguments(app);
         addOutputArguments(app);
+        addModelArguments(app);
 
         CLI::Option* config = app.add_option("--config-file",
                                              m_json_config_filepath,
@@ -100,6 +101,13 @@ namespace grstapse
             ->check(CLI::ExistingFile.description(""));
     }
 
+    void ItagsCommandLineParser::addModelArguments(CLI::App& app)
+    {
+        app.add_option("--model-dir", m_model_dir, "The directory containing the GP model files")
+            ->required()
+            ->check(CLI::ExistingDirectory.description(""));
+    }
+
     void ItagsCommandLineParser::addSchedulerArguments(CLI::App& app)
     {
         cli11_ext::createEnumArgument<ItagsBuilderOptions::SchedulerOptions>(
@@ -130,9 +138,9 @@ namespace grstapse
              {ItagsBuilderOptions::HeuristicOptions::e_apr, "Allocation Percentage Remaining (APR)"},
              {ItagsBuilderOptions::HeuristicOptions::e_nsq, "Normalized Schedule Quality (NSQ)"}},
         };
-//        parameters.addExtraArgument(
-//            ItagsBuilderOptions::HeuristicOptions::e_tetaq,
-//            {"--alpha", m_builder_options.alpha, "The alpha parameter for TETAQ's linear combination"});
+        // parameters.addExtraArgument(
+        //     ItagsBuilderOptions::HeuristicOptions::e_tetaq,
+        //     {"--alpha", m_builder_options.alpha, "The alpha parameter for TETAQ's linear combination"});
         parameters.addExtraArgument(
                 ItagsBuilderOptions::HeuristicOptions::e_tetam,
                 {"--alpha", m_builder_options.alpha, "The alpha parameter for TETAM's linear combination"});
