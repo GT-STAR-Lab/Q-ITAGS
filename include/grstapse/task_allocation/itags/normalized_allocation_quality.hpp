@@ -25,6 +25,7 @@
 // Local
 #include "grstapse/common/search/heuristic_base.hpp"
 #include "grstapse/task_allocation/itags/incremental_task_allocation_node.hpp"
+#include "grstapse/common/function/gaussian_process.hpp"
 
 namespace grstapse
 {

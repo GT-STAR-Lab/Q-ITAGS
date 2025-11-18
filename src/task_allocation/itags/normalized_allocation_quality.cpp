@@ -23,6 +23,8 @@
 #include "grstapse/task_allocation/itags/normalized_allocation_quality.hpp"
 
 // Local
+#include <eigen3/Eigen/src/Core/Matrix.h>
+
 #include "grstapse/problem_inputs/itags_problem_inputs.hpp"
 #include "grstapse/task_allocation/itags/task_allocation_math.hpp"
 
@@ -37,15 +39,21 @@ namespace grstapse
 
     float NormalizedAllocationQuality::operator()(const std::shared_ptr<IncrementalTaskAllocationNode>& node) const
     {
-        const Eigen::MatrixXf& allocation = node->allocation();
-        const float traits_linear_quality =
-            traitsLinearQualityCalculator(*m_problem_inputs->robotTraitsMatrixReduction(),
-                                          allocation,
-                                          m_problem_inputs->linearCoefficientMatrix(),
-                                          m_problem_inputs->teamTraitsMatrix());
+        // const Eigen::MatrixXf& allocation = node->allocation();
+        // const float traits_linear_quality =
+        //     traitsLinearQualityCalculator(*m_problem_inputs->robotTraitsMatrixReduction(),
+        //                                   allocation,
+        //                                   m_problem_inputs->linearCoefficientMatrix(),
+        //                                   m_problem_inputs->teamTraitsMatrix());
+        //
+        // // ||max(E(A), 0)||_{1, 1} / ||Y||_{1,1}
+        // return (m_max_quality - traits_linear_quality) / (m_max_quality - m_min_quality);
 
-        // ||max(E(A), 0)||_{1, 1} / ||Y||_{1,1}
-        return (m_max_quality - traits_linear_quality) / (m_max_quality - m_min_quality);
+        const Eigen::MatrixXf& allocation = node->allocation();
+        float total_allocation_quality = 0;
+
+        return (m_max_quality - total_allocation_quality) / (m_max_quality - m_min_quality);
+
     }
 
     void NormalizedAllocationQuality::setMaxAndMinQuality(
