@@ -119,7 +119,6 @@ namespace grstapse
             {
                 has_postpruning = false;
             } else has_postpruning = true;
-            std::cout << "has_prepruning: " << has_prepruning << ", has_postpruning: " << has_postpruning << std::endl;
 
             const bool has_timeout       = Base_::m_parameters->template get<bool>(constants::k_has_timeout);
             const std::string timer_name = Base_::m_parameters->template get<std::string>(constants::k_timer_name);

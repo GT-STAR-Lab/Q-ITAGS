@@ -109,10 +109,12 @@ namespace grstapse
                                                             GRBVar& successor,
                                                             GRBLinExpr&& mutex_indicator_component)
     {
+
         m_transition_name       = m_name_scheme->createMutexConstraintName(m_predecessor_index, m_successor_index);
         m_transition_constraint = model.addConstr(
-            predecessor - successor + predecessor_duration - mutex_indicator_component <= -m_duration_lowerbound,
+            predecessor - successor + predecessor_duration - mutex_indicator_component + m_duration_lowerbound<= 0,
             m_transition_name);
+
     }
 
     UpdateModelResult DmsTransitionInfo::updateLowerBound(const std::shared_ptr<const Robot>& robot)
@@ -127,6 +129,7 @@ namespace grstapse
             m_motion_planner_interface->computeTransitionDuration(m_initial_configuration,
                                                                   m_terminal_configuration,
                                                                   robot);
+
         if(computed_transition_duration < 0.0f)
         {
             return UpdateModelResult(std::shared_ptr<const TransitionFailure>(
@@ -139,8 +142,11 @@ namespace grstapse
         transition_status.second = computed_transition_duration;
         if(computed_transition_duration > m_duration_lowerbound)
         {
+            float prev_transition_lowerbound = m_duration_lowerbound;
+            float delta = computed_transition_duration - prev_transition_lowerbound;
             m_duration_lowerbound = computed_transition_duration;
-            m_transition_constraint.set(GRB_DoubleAttr_RHS, -m_duration_lowerbound);
+            double oldRHS = m_transition_constraint.get(GRB_DoubleAttr_RHS);
+            m_transition_constraint.set(GRB_DoubleAttr_RHS, oldRHS-delta);
             return UpdateModelResult(UpdateModelResultType::e_updated);
         }
 

@@ -56,8 +56,6 @@ namespace grstapse
 
     float TimeExtendedTaskAllocationMetric::operator()(const std::shared_ptr<IncrementalTaskAllocationNode>& node) const
     {
-        float pos = m_pos->operator()(node);
-        float naq = m_naq->operator()(node);
         return m_alpha * m_pos->operator()(node) + (1.0f - m_alpha) * m_naq->operator()(node);
     }
 }  // namespace grstapse

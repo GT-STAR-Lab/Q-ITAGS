@@ -137,6 +137,9 @@ namespace grstapse
         [[nodiscard]] inline const std::vector<std::shared_ptr<MotionPlannerBase>>& motionPlanners() const;
         [[nodiscard]] inline const std::shared_ptr<MotionPlannerBase>& motionPlanner(unsigned int index) const;
 
+        [[nodiscard]] inline const std::string qualityModelDir() const;
+        [[nodiscard]] inline const std::string qualityModelType() const;
+
        protected:
         std::vector<std::shared_ptr<const Task>> loadTasks(
             const nlohmann::json& j,
@@ -154,7 +157,8 @@ namespace grstapse
         float m_schedule_worst_makespan;
         bool m_use_reverse;
         float m_max_schedule;
-
+        std::string m_gaussian_model_dir;
+        std::string m_quality_model_type;
         std::shared_ptr<const GrstapsProblemInputs> m_grstaps_problem_inputs;
 
         friend struct nlohmann::adl_serializer<std::shared_ptr<ItagsProblemInputs>>;
@@ -245,6 +249,14 @@ namespace grstapse
     const std::shared_ptr<MotionPlannerBase>& ItagsProblemInputs::motionPlanner(unsigned int index) const
     {
         return m_grstaps_problem_inputs->motionPlanner(index);
+    }
+    const std::string ItagsProblemInputs::qualityModelDir() const
+    {
+        return m_gaussian_model_dir;
+    }
+    const std::string ItagsProblemInputs::qualityModelType() const
+    {
+        return m_quality_model_type;
     }
 }  // namespace grstapse
 

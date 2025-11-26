@@ -109,6 +109,9 @@ namespace grstapse
         //! Add constraints to the MILP \p model
         [[nodiscard]] virtual std::shared_ptr<const FailureReason> createConstraints(GRBModel& model) = 0;
 
+        void debugInfeasibleConstraints();
+        void printConstraintInfo(GRBModel& model, GRBConstr& constr);
+
         /*!
          * Updates model after each run (Default: does nothing)
          *
