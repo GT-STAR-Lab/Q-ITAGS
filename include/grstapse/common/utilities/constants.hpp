@@ -215,4 +215,7 @@ namespace grstapse::constants
     constexpr std::string_view k_gnn_heuristic_approximation_stochastic_scheduler_parameters =
         "GnnHeuristicApproximationStochasticSchedulerParameters";
     // endregion
+
+    constexpr std::string_view k_gaussian_model_dir = "gaussian_model_directory";
+    constexpr std::string_view k_quality_model_type = "quality_model_type";
 }  // namespace grstapse::constants

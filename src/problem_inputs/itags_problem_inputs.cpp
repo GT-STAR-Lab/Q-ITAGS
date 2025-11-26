@@ -248,13 +248,15 @@ namespace grstapse
                                        ranges_ext::max<float>();
 
             const float worst_mp_duration = longest_path / slowest_speed;
-            m_schedule_worst_makespan     = planTasks() |
+            float total_static_duration = planTasks() |
                                         ::ranges::views::transform(
                                             [=](const std::shared_ptr<const Task>& task) -> float
                                             {
-                                                return 2.0f * worst_mp_duration + task->staticDuration();
+                                                return task->staticDuration();
                                             }) |
                                         ranges_ext::sum<float>();
+
+            m_schedule_worst_makespan  = worst_mp_duration + total_static_duration;
         }
     }
 }  // namespace grstapse
@@ -311,6 +313,15 @@ namespace nlohmann
                 // MP parameters are loaded up above
             }
             problem_inputs->m_grstaps_problem_inputs = grstaps_problem_inputs;
+        }
+
+        if (j.contains(grstapse::constants::k_gaussian_model_dir))
+        {
+            j.at(grstapse::constants::k_gaussian_model_dir).get_to(problem_inputs->m_gaussian_model_dir);
+        }
+        if (j.contains(grstapse::constants::k_quality_model_type))
+        {
+            j.at(grstapse::constants::k_quality_model_type).get_to(problem_inputs->m_quality_model_type);
         }
 
         // Load TP Stuff

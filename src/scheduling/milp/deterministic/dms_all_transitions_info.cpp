@@ -149,7 +149,9 @@ namespace grstapse
          *
          * \see https://en.wikipedia.org/wiki/Big_M_method
          */
-        const double M = getM();
+        // const double M = getM();
+        const double M = 1000000;
+        // std::cout << fmt::format("Big M: {}\n", M) << std::endl;
         for(auto [first, second, var]: m_mutex_indicators->indicators() |
                                            std::views::transform(
                                                [](const auto& iter)
@@ -159,6 +161,9 @@ namespace grstapse
         {
             // first -> second
             {
+
+
+
                 GRBVar& predecessor              = m_tasks_info.taskStartTimePointVariable(first);
                 const double first_task_duration = m_tasks_info.taskDuration(first);
                 GRBVar& successor                = m_tasks_info.taskStartTimePointVariable(second);

@@ -32,6 +32,8 @@
 #include "grstapse/common/utilities/logger.hpp"
 #include "grstapse/parameters/parameters_base.hpp"
 
+#include <gurobi_c++.h>
+
 namespace grstapse
 {
     std::mutex MilpSolverBase::s_environment_lock          = std::mutex();
@@ -127,6 +129,7 @@ namespace grstapse
             case GRB_INFEASIBLE:
             {
                 Logger::warn("Optimization model determined to be infeasible");
+                debugInfeasibleConstraints();
                 return std::make_shared<MilpSolverResult>(std::make_shared<MilpInfeasible>(), result->numIterations());
             }
             case GRB_TIME_LIMIT:
@@ -160,6 +163,9 @@ namespace grstapse
             case GRB_INF_OR_UNBD:
             {
                 Logger::warn("Optimization model determined to be infeasible or unbounded");
+                ///// Debug
+                debugInfeasibleConstraints();
+                ///////
                 return std::make_shared<MilpSolverResult>(std::make_shared<MilpInfeasible>(), result->numIterations());
             }
         }
@@ -240,18 +246,31 @@ namespace grstapse
         {
             model.set(GRB_IntParam_LazyConstraints, 1);
         }
+
+        model.set(GRB_IntParam_DualReductions, 0);
     }
 
     GRBEnv& MilpSolverBase::getEnvironment()
     {
         std::lock_guard<std::mutex> lock(s_environment_lock);
-        if(s_environment_pool.empty())
+        try
         {
-            GRBEnv& env = s_environment_pool.emplace_back(true);
-            env.set(GRB_IntParam_LogToConsole, 0);
-            env.start();
+            if (s_environment_pool.empty())
+            {
+                GRBEnv& env = s_environment_pool.emplace_back(true);  // create empty env
+                env.set(GRB_IntParam_LogToConsole, 0);
+                env.start();
+            }
+            return s_environment_pool.front();
         }
-        return s_environment_pool.front();
+        catch (GRBException& e)
+        {
+            std::cerr << "[Gurobi] GRBException in getEnvironment: code = "
+                      << e.getErrorCode()
+                      << ", message = " << e.getMessage() << std::endl;
+            throw;  // rethrow or handle (e.g. convert to your own exception)
+        }
+
         //        // Find the first untaken environment
         //        for(unsigned int i = 0; i < s_environment_taken.size(); ++i)
         //        {
@@ -308,5 +327,60 @@ namespace grstapse
         {
             Logger::warn(env.getErrorMsg());
         }
+    }
+
+    void MilpSolverBase::printConstraintInfo(GRBModel& model, GRBConstr& constr) {
+        std::string name = constr.get(GRB_StringAttr_ConstrName);
+        char sense       = constr.get(GRB_CharAttr_Sense);
+        double rhs       = constr.get(GRB_DoubleAttr_RHS);
+
+        std::cout << "----------------------------------------\n";
+        std::cout << "Constraint: " << name << "\n";
+        std::cout << "  Sense: " << sense << "   RHS: " << rhs << "\n";
+
+        GRBLinExpr row = model.getRow(constr);
+        int nz = row.size();
+
+        std::cout << "  Terms (" << nz << "):\n";
+        for (int k = 0; k < nz; ++k) {
+            GRBVar v     = row.getVar(k);
+            double coeff = row.getCoeff(k);
+
+            std::string vname = v.get(GRB_StringAttr_VarName);
+            double lb         = v.get(GRB_DoubleAttr_LB);
+            double ub         = v.get(GRB_DoubleAttr_UB);
+            char vtype        = v.get(GRB_CharAttr_VType);
+
+            std::cout << "    " << coeff << " * " << vname
+                      << "  (lb=" << lb
+                      << ", ub=" << ub
+                      << ", type=" << vtype << ")\n";
+        }
+    }
+
+
+    void MilpSolverBase::debugInfeasibleConstraints()
+    {
+
+        // Compute IIS
+        m_model->computeIIS();
+
+        // Optionally write IIS to a file (very handy)
+        m_model->write("model.ilp");   // or "model.iis" depending on Gurobi version
+
+        // Inspect constraints
+        int numConstrs = m_model->get(GRB_IntAttr_NumConstrs);
+        GRBConstr *constrs = m_model->getConstrs();
+
+        std::cout << "===== Constraints in IIS =====\n";
+        for (int i = 0; i < numConstrs; ++i) {
+            int inIIS = constrs[i].get(GRB_IntAttr_IISConstr);
+            if (inIIS) {
+                std::string name = constrs[i].get(GRB_StringAttr_ConstrName);
+                std::cout << "Constraint in IIS: " << name << "\n";
+                printConstraintInfo(*m_model, constrs[i]);
+            }
+        }
+        delete[] constrs;
     }
 }  // namespace grstapse

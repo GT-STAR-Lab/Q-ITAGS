@@ -34,6 +34,8 @@
 #include <ompl/geometric/planners/rrt/RRTstar.h>
 #include <ompl/geometric/planners/rrt/pRRT.h>
 // Local
+#include <ompl/base/goals/GoalState.h>
+
 #include "grstapse/common/utilities/constants.hpp"
 #include "grstapse/common/utilities/error.hpp"
 #include "grstapse/common/utilities/json_extension.hpp"
@@ -125,6 +127,7 @@ namespace grstapse
         const std::shared_ptr<const ConfigurationBase>& initial_configuration,
         const std::shared_ptr<const ConfigurationBase>& goal_configuration)
     {
+
         if(!m_simple_setup)
         {
             throw createLogicError("Motion planning not initialized");
@@ -146,17 +149,28 @@ namespace grstapse
             throw createLogicError("Initial state doesn't respect the bounds of the state space");
         }
         m_simple_setup->setStartState(*scoped_initial_state);
-        m_simple_setup->setGoal(goal_configuration_ompl->convertToGoalPtr(m_simple_setup->getSpaceInformation()));
+        auto goal_state = goal_configuration_ompl->convertToScopedStatePtr(m_simple_setup->getStateSpace());
+        double tolerance = 0.1;
+        m_simple_setup->setGoalState(*goal_state, tolerance);
 
-        // Set the radius of the robot
         m_environment->lock();
         m_environment->setSpecies(species);
-        const ompl::base::PlannerStatus status = m_simple_setup->solve(ompl::base::plannerOrTerminationCondition(
-            ompl::base::timedPlannerTerminationCondition(m_parameters->get<float>(constants::k_timeout)),
-            ompl::base::CostConvergenceTerminationCondition(
-                m_simple_setup->getProblemDefinition(),
-                m_parameters->get<unsigned int>(constants::k_solutions_window),
-                m_parameters->get<float>(constants::k_convergence_epsilon))));
+        auto tc = ompl::base::timedPlannerTerminationCondition(m_parameters->get<float>(constants::k_timeout)); // 10s
+        auto status = m_simple_setup->solve(tc);
+
+        // auto si = m_simple_setup->getSpaceInformation();
+        // bool init_valid = si->isValid(scoped_initial_state->get());
+        // Logger::info("Initial state valid? {}", init_valid ? "true" : "false");
+        // std::cout << (*scoped_initial_state) << std::endl;
+
+        // Rebuild goal state in case convertToScopedStatePtr depends on species/env
+        // auto goal_scoped = goal_configuration_ompl
+                               // ->convertToScopedStatePtr(m_simple_setup->getStateSpace());
+
+        // bool goal_in_bounds = goal_scoped->satisfiesBounds();
+        // bool goal_valid     = si->isValid(goal_scoped->get());
+        // Logger::info("Goal state in bounds? {}", goal_in_bounds ? "true" : "false");
+        // Logger::info("Goal state valid?     {}", goal_valid     ? "true" : "false");
 
         switch(status.operator ompl::base::PlannerStatus::StatusType())
         {

@@ -77,7 +77,6 @@ namespace grstapse
         nlohmann::json j;
         fin >> j;
         auto problem_inputs = j.get<std::shared_ptr<ItagsProblemInputs>>();
-        std::cout << problem_inputs << std::endl;
         // Build ITAGS, run, and write output
         ItagsBuilder builder(m_builder_options);
         std::shared_ptr<Itags> itags = builder.build(problem_inputs);

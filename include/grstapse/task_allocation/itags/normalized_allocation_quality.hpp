@@ -49,8 +49,14 @@ namespace grstapse
         // function for setting the normalization variables
         void setMaxAndMinQuality(const std::shared_ptr<const ItagsProblemInputs>& problem_inputs);
 
+        void loadQualityModel();
+        float predict(const Eigen::MatrixXf& allocation) const;
+
        private:
         std::shared_ptr<const ItagsProblemInputs> m_problem_inputs;
+        std::string m_quality_model_dir;
+        std::string m_quality_model_type;
+        std::vector<std::shared_ptr<GPRegressor>> m_gp_models;
         float m_max_quality;
         float m_min_quality;
     };

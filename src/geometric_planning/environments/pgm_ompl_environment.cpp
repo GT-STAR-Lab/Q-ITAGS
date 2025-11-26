@@ -65,6 +65,7 @@ namespace grstapse
         const auto* se2_state = state->as<ompl::base::SE2StateSpace::StateType>();
         const auto [cx, cy]   = toCell(se2_state->getX(), se2_state->getY());
 
+
         const int cr   = static_cast<int>(m_species->boundingRadius() / m_resolution);
         const auto cr2 = pow(cr, 2);
 
@@ -88,6 +89,7 @@ namespace grstapse
                 const unsigned int p = m_pgm.pixel(y, x);
                 if(p < 127)
                 {
+                    // std::cout << "x2: " << x2 << " and y2: " << pow(y - cy, 2) << ", pixel value: " << p << std::endl;
                     return false;
                 }
             }
@@ -108,7 +110,7 @@ namespace grstapse
                 if(m_pgm.pixel(y, x) < 127)
                 {
                     // Perimeter of cell
-                    longest_path += m_resolution * 4;
+                    longest_path += m_resolution;
                 }
             }
         }

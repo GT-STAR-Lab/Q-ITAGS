@@ -26,5 +26,6 @@
 int main(int argc, char** argv)
 {
     grstapse::ItagsCommandLineParser parser;
+    static py::scoped_interpreter guard{};
     return parser.main(argc, argv);
 }
