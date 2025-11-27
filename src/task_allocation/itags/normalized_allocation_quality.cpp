@@ -37,8 +37,9 @@ namespace grstapse
         m_quality_model_dir(problem_inputs->qualityModelDir()),
         m_quality_model_type(problem_inputs->qualityModelType())
     {
-        setMaxAndMinQuality(problem_inputs);
         loadQualityModel();
+        setMaxAndMinQuality(problem_inputs);
+
     }
 
     void NormalizedAllocationQuality::loadQualityModel()
@@ -61,13 +62,16 @@ namespace grstapse
         m_gp_models.push_back(model_task4);
     }
 
-    float NormalizedAllocationQuality::predict(const Eigen::MatrixXf& allocation) const
+    float NormalizedAllocationQuality::predict(const Eigen::MatrixXf& total_traits) const
     {
         float total_allocation_quality = 0;
 
         for (int i = 0; i < m_gp_models.size(); i++)
         {
-            auto score = m_gp_models[i]->predict(allocation.row(i).transpose());
+            Eigen::RowVectorXf traits_i = total_traits.row(i);
+            // std::cout << "task " << i << ", trait vec: " << traits_i << std::endl;
+            auto score = m_gp_models[i]->predict(traits_i);
+            // std::cout << "task " << i << ", score: " << score[0] << std::endl;
             total_allocation_quality += score[0];
         }
         return total_allocation_quality;
@@ -86,7 +90,10 @@ namespace grstapse
         // return (m_max_quality - traits_linear_quality) / (m_max_quality - m_min_quality);
 
         const Eigen::MatrixXf& allocation = node->allocation();
-        float total_allocation_quality = predict(allocation);
+        Eigen::MatrixXf traits_matrix =
+           allocatedTraitsMatrix(*m_problem_inputs->robotTraitsMatrixReduction(),
+               allocation, m_problem_inputs->teamTraitsMatrix());
+        float total_allocation_quality = predict(traits_matrix);
 
         return (m_max_quality - total_allocation_quality) / (m_max_quality - m_min_quality);
 
@@ -119,14 +126,17 @@ namespace grstapse
                 allocation_max, m_problem_inputs->teamTraitsMatrix());
 
         m_max_quality = predict(max_traits_matrix);
+        std::cout << "max quality: " << m_max_quality << std::endl;
 
         const Eigen::MatrixXf& allocation_min = Eigen::MatrixXf::Zero(problem_inputs->numberOfPlanTasks(), problem_inputs->numberOfRobots());
 
-        Eigen::MatrixXf min_traits_matrix =
-            allocatedTraitsMatrix(*problem_inputs->robotTraitsMatrixReduction(),
-                allocation_min, m_problem_inputs->teamTraitsMatrix());
-
-        m_min_quality = predict(min_traits_matrix);
+        // Eigen::MatrixXf min_traits_matrix =
+        //     allocatedTraitsMatrix(*problem_inputs->robotTraitsMatrixReduction(),
+        //         allocation_min, m_problem_inputs->teamTraitsMatrix());
+        //
+        // m_min_quality = predict(min_traits_matrix);
+        // std::cout << "min quality: " << m_min_quality << std::endl;
+        m_min_quality = 0.0;
 
     }
 }  // namespace grstapse
