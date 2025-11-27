@@ -16,7 +16,7 @@ namespace grstapse
         np_ = py::module_::import("numpy");
     }
 
-    std::vector<float> GPRegressor::predict(Eigen::Ref<const Eigen::VectorXf> Y) const
+    std::vector<double> GPRegressor::predict(Eigen::RowVectorXf Y) const
     {
         // acquire the lock on interpreter
         py::gil_scoped_acquire acquire;
@@ -29,13 +29,13 @@ namespace grstapse
         py::object sigma = result[1];
         py::array pred = np_.attr("ravel")(mu).cast<py::array>();
         // copy back to C++ memory
-        std::vector<float> out(pred.size());
+        std::vector<double> out(pred.size());
         std::memcpy(out.data(), pred.data(), pred.size() * sizeof(double));
         // FOR DEBUG ONLY
-        for (auto e: out)
-        {
-            std::cout << "Quality score: " << e << std::endl;
-        }
+        // for (auto e: out)
+        // {
+        //     std::cout << "Quality score: " << e << std::endl;
+        // }
 
         return out;
     }

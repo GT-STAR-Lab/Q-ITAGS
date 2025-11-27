@@ -281,6 +281,7 @@ namespace grstapse
                 std::make_shared<const Robot>(name, initial_configuration, name_to_species_mapping.at(species_name)));
             m_team_traits_matrix.row(robot_nr++) = m_robots.back()->species()->traits();
         }
+        std::cout << "Q: " << m_team_traits_matrix << std::endl;
     }
 }  // namespace grstapse
 

@@ -16,7 +16,7 @@ namespace grstapse
     public:
         GPRegressor(const std::string& model_path);
 
-        std::vector<float> predict(Eigen::Ref<const Eigen::VectorXf> Y) const;
+        std::vector<double> predict(Eigen::RowVectorXf Y) const;
 
     private:
         py::object model_;

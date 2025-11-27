@@ -139,7 +139,8 @@ namespace grstapse
                 }
 
                 std::shared_ptr<SearchNode> base = m_open.pop();
-
+                auto tmp_base = std::dynamic_pointer_cast<IncrementalTaskAllocationNode>(base);
+                // std::cout << "A: " << tmp_base->allocation() << std::endl;
                 // Close node before the goal check for future anytime/repair
                 if(save_closed_nodes)
                 {

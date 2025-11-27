@@ -81,7 +81,10 @@ namespace grstapse
         ItagsBuilder builder(m_builder_options);
         std::shared_ptr<Itags> itags = builder.build(problem_inputs);
         auto results                 = itags->search();
-        results.writeToFile(m_solution_output_filepath, problem_inputs);
+        if (results.foundGoal())
+        {
+            results.writeToFile(m_solution_output_filepath, problem_inputs);
+        }
 
         return 0;
     }
