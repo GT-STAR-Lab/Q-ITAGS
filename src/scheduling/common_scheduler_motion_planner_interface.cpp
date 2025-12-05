@@ -32,7 +32,9 @@ namespace grstapse
         const std::shared_ptr<const Task>& task,
         const std::vector<std::shared_ptr<const Robot>>& coalition) const
     {
-        return task->computeDuration(coalition);
+        // return task->computeDuration(coalition);
+        // Use static duration here
+        return task->staticDuration();
     }
 
     bool CommonSchedulerMotionPlannerInterface::isInitialTransitionMemoized(

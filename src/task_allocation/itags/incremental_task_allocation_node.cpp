@@ -126,9 +126,14 @@ namespace grstapse
     {
         if(m_schedule)
         {
-            return m_schedule->serializeToJson(std::make_shared<SchedulerProblemInputs>(
+            auto schedule_json = m_schedule->serializeToJson(std::make_shared<SchedulerProblemInputs>(
                 std::dynamic_pointer_cast<const ItagsProblemInputs>(problem_inputs),
                 allocation()));
+
+            nlohmann::json res_json;
+            res_json["total_allocation_quality"] = std::move(m_total_allocation_quality);
+            res_json["schedule"] = schedule_json;
+            return res_json;
         }
 
         // No schedule already computed

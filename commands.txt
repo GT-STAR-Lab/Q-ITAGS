@@ -1,0 +1,1 @@
+docker run -it -v /home/jliu3103/projects/quality-optimized-mrta:/tmp/quality-optimized-mrta -v /home/jliu3103/projects/quality-optimized-mrta/docker/gurobi/gurobi.lic:/opt/gurobi/gurobi.lic:ro -w /tmp e306ad27c6c2 /bin/bash

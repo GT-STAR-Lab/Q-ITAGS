@@ -26,6 +26,7 @@
 #include <cli11/cli11.hpp>
 #include <fmt/format.h>
 #include <nlohmann/json.hpp>
+#include <ompl/util/RandomNumbers.h>
 // Local
 #include "grstapse/common/utilities/cli11_extension.hpp"
 #include "grstapse/config.hpp"
@@ -37,6 +38,10 @@ namespace grstapse
 {
     int ItagsCommandLineParser::main(int argc, char** argv)
     {
+        ompl::RNG rng_instance;
+        unsigned int my_seed = 123;
+        rng_instance.setSeed(my_seed);
+
         // TODO(Andrew): print version and license?
         CLI::App app{"Incremental Task Allocation Graph Search", "itags"};
         app.formatter(std::make_shared<cli11_ext::CustomCliFormatter>());

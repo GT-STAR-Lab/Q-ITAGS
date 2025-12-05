@@ -41,7 +41,7 @@ namespace grstapse
     {
         using Base_ = GreedyBestFirstSearchNodeBase<IncrementalTaskAllocationNode>;
 
-       public:
+    public:
         /*!
          * \brief Constructor for the root node
          * \param dimensions The dimensions of the allocation matrix this node represents
@@ -77,6 +77,10 @@ namespace grstapse
         //! \returns The schedule computed for this node if NSQ was run
         [[nodiscard]] inline const std::shared_ptr<const ScheduleBase>& schedule() const;
 
+        [[nodiscard]] inline float totalAllocationQuality();
+
+        inline void setTotalAllocationQuality(float quality);
+
         //! \returns A hash for this node
         unsigned int hash() const final override;
 
@@ -84,12 +88,12 @@ namespace grstapse
         [[nodiscard]] nlohmann::json serializeToJson(
             const std::shared_ptr<const ProblemInputs>& problem_inputs) const override;
 
-       private:
+    private:
         std::optional<Assignment> m_last_assigment;
         std::optional<MatrixDimensions> m_matrix_dimensions;
         std::shared_ptr<const ScheduleBase> m_schedule;
         bool m_use_reverse;
-
+        float m_total_allocation_quality;
         static unsigned int s_next_id;
     };
 
@@ -107,5 +111,15 @@ namespace grstapse
     const std::shared_ptr<const ScheduleBase>& IncrementalTaskAllocationNode::schedule() const
     {
         return m_schedule;
+    }
+
+    float IncrementalTaskAllocationNode::totalAllocationQuality()
+    {
+        return m_total_allocation_quality;
+    }
+
+    void IncrementalTaskAllocationNode::setTotalAllocationQuality(float quality)
+    {
+        m_total_allocation_quality = quality;
     }
 }  // namespace grstapse
