@@ -42,14 +42,15 @@ namespace grstapse
         unsigned int my_seed = 123;
         rng_instance.setSeed(my_seed);
 
-        // TODO(Andrew): print version and license?
         CLI::App app{"Incremental Task Allocation Graph Search", "itags"};
         app.formatter(std::make_shared<cli11_ext::CustomCliFormatter>());
 
-//        app.set_version_flag("-v,--version", fmt::format("{0:s}\ngit hash: {1:s}", s_project_version, s_git_hash));
         addInputArguments(app);
         addOutputArguments(app);
         addModelArguments(app);
+        // for convenience of running in batch
+        app.add_option("--model-index", m_model_index, "The GP model index")
+            ->required();
 
         CLI::Option* config = app.add_option("--config-file",
                                              m_json_config_filepath,
@@ -82,6 +83,8 @@ namespace grstapse
         nlohmann::json j;
         fin >> j;
         auto problem_inputs = j.get<std::shared_ptr<ItagsProblemInputs>>();
+        problem_inputs->setQualityModelIndex(m_model_index);
+
         // Build ITAGS, run, and write output
         ItagsBuilder builder(m_builder_options);
         std::shared_ptr<Itags> itags = builder.build(problem_inputs);

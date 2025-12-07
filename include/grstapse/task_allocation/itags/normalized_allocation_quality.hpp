@@ -51,11 +51,13 @@ namespace grstapse
 
         void loadQualityModel();
         float predict(const Eigen::MatrixXf& allocation) const;
+        float predict_per_task(int task_id, Eigen::VectorXf traits);
 
        private:
         std::shared_ptr<const ItagsProblemInputs> m_problem_inputs;
         std::string m_quality_model_dir;
         std::string m_quality_model_type;
+        unsigned int m_model_index;
         std::vector<std::shared_ptr<GPRegressor>> m_gp_models;
         float m_max_quality;
         float m_min_quality;

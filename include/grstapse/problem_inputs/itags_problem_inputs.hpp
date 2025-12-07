@@ -139,6 +139,8 @@ namespace grstapse
 
         [[nodiscard]] inline const std::string qualityModelDir() const;
         [[nodiscard]] inline const std::string qualityModelType() const;
+        [[nodiscard]] inline const unsigned int qualityModelIndex() const;
+        inline void setQualityModelIndex(const unsigned int index);
 
        protected:
         std::vector<std::shared_ptr<const Task>> loadTasks(
@@ -159,6 +161,7 @@ namespace grstapse
         float m_max_schedule;
         std::string m_gaussian_model_dir;
         std::string m_quality_model_type;
+        unsigned int m_model_index;
         std::shared_ptr<const GrstapsProblemInputs> m_grstaps_problem_inputs;
 
         friend struct nlohmann::adl_serializer<std::shared_ptr<ItagsProblemInputs>>;
@@ -258,6 +261,17 @@ namespace grstapse
     {
         return m_quality_model_type;
     }
+    const unsigned int ItagsProblemInputs::qualityModelIndex() const
+    {
+
+        return m_model_index;
+    }
+    inline void ItagsProblemInputs::setQualityModelIndex(const unsigned int index)
+    {
+        m_model_index = index;
+    }
+
+
 }  // namespace grstapse
 
 namespace nlohmann

@@ -65,6 +65,7 @@ namespace grstapse
         std::string m_json_config_filepath;
         std::string m_problem_input_filepath;
         std::string m_model_dir;
+        unsigned int m_model_index = 1;
         std::string m_solution_output_filepath;
         ItagsBuilderOptions m_builder_options;
     };
