@@ -7,7 +7,7 @@ cd "$PROJECT_ROOT"
 
 EXECUTABLE="${PROJECT_ROOT}/cmake-build-debug-q-itags/executables/itags"
 BASE_PROBLEM_DIR="${PROJECT_ROOT}/data/problem_inputs/itags/ijrr_updated"
-BASE_RESULTS_DIR="${PROJECT_ROOT}/results_retrained_03"
+BASE_RESULTS_DIR="${PROJECT_ROOT}/results_retrained_07"
 BASE_MODEL_DIR="${PROJECT_ROOT}/models_retrain"
 METHODS=("exact" "box" "convex_hull" "none")
 # =============================

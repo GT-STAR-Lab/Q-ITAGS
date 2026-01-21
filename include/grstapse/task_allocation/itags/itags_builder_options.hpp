@@ -68,7 +68,7 @@ namespace grstapse
             e_apr
         };
         HeuristicOptions heuristic = HeuristicOptions::e_tetam;
-        float alpha                = 0.3;  //!< Only used when heuristic == e_tetaq
+        float alpha                = 0.7;  //!< Only used when heuristic == e_tetaq
 
         //! The options for the goal check
         enum class GoalCheckOptions : uint8_t

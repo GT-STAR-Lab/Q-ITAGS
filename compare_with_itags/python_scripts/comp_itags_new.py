@@ -103,7 +103,7 @@ def main():
     average = []
     labels = []
     differences = []
-    fig, ax = plt.subplots(1, 2, figsize=(8, 4))
+    fig, ax = plt.subplots(1, 3, figsize=(12, 4))
     for ax_ in ax:
         ax_.set_aspect('equal')
 
@@ -160,7 +160,7 @@ def main():
         # Add some text for labels, title and custom x-axis tick labels, etc.
         ax[1].set_xlabel('ITAGS (s)')
         ax[1].set_title(f'Makespan')
-        ax[1].set_ylabel('Q-ITAGS (s)')
+        ax[1].set_ylabel('E-ITAGS (s)')
         ax[1].set_xlim(0, 200)
         ax[1].set_ylim(0, 200)
 
@@ -169,8 +169,9 @@ def main():
         ax[1].plot(xy_line, '#bbbbbb', ls="--")
 
         for name, group in groups:
-            ax[1].scatter(group["Y Value"], group["X Value"], label='Q-ITAGS $\equiv$ ITAGS' if name == 1 else 'Q-ITAGS $\succ$ ITAGS',
+            ax[1].scatter(group["Y Value"], group["X Value"], label=r'E-ITAGS $\equiv$ ITAGS' if name == 1 else r'E-ITAGS $\succ$ ITAGS',
                           color=colors[name])
+        ax[1].legend(loc="upper right", frameon=True)
 
         #plt.suptitle(f"Comparision of ITAGS to ITAGS_Alloc on {y_axis_names[stat]}")
     if (len(allocation_quality_base)) > 1:
@@ -195,41 +196,45 @@ def main():
 
         # Add some text for labels, title and custom x-axis tick labels, etc.
         ax[0].set_xlabel('ITAGS')
-        ax[0].set_title(f'Allocation Quality')
-        ax[0].set_ylabel('Q-ITAGS')
+        ax[0].set_title(f'Allocation Efficacy')
+        ax[0].set_ylabel('E-ITAGS')
         ax[0].set_xlim(0, 500)
         ax[0].set_ylim(0, 500)
 
         xy_line = np.arange(0, 500)
         ax[0].plot(xy_line, '#bbbbbb', ls="--")
 
-    plt.legend(loc="upper right")
+    # plt.legend(loc="upper right")
     # plot the computation time
-    # if len(compute_times_base) > 1:
-    #     cat_make = np.zeros(len(compute_times_base))
-    #     # 0 for q-tags better - green, 1 for equal - grey, 2 for q-itags worse - red
-    #     cat_make[np.array(compute_times_base) < np.array(compute_times_itags)] = 0
-    #     cat_make[np.array(compute_times_base) == np.array(compute_times_itags)] = 1
-    #     cat_make[np.array(compute_times_base) > np.array(compute_times_itags)] = 2
-    #     cat_make = cat_make.astype(np.int32)
-    #     print(cat_make)
-    #     data = pd.DataFrame(
-    #         {"X Value": compute_times_base, "Y Value": compute_times_itags, "Category": cat_make})
-    #     groups = data.groupby("Category")
-    #     colors = [(0, 0.8, 0, 0.5), (0.4, 0.4, 0.4, 0.8), (0.8, 0, 0, 0.5)]
-    #     color_map = []
-    #     for i in cat_make:
-    #         color_map.append(colors[i])
-    #
-    #     ax[2].scatter(compute_times_itags, compute_times_base, c=color_map)
-    #     ax[2].set_xlabel('ITAGS')
-    #     ax[2].set_title(f'Total Comp. Time')
-    #     ax[2].set_ylabel('Q-ITAGS')
-    #     ax[2].set_xlim(0, 500)
-    #     ax[2].set_ylim(0, 500)
-    #
-    #     xy_line = np.arange(0, 500)
-    #     ax[2].plot(xy_line, '#bbbbbb', ls="--")
+    if len(compute_times_base) > 1:
+        cat_make = np.zeros(len(compute_times_base))
+        # 0 for q-tags better - green, 1 for equal - grey, 2 for e-itags worse - red
+        cat_make[np.array(compute_times_base) < np.array(compute_times_itags)] = 0
+        cat_make[np.array(compute_times_base) == np.array(compute_times_itags)] = 1
+        cat_make[np.array(compute_times_base) > np.array(compute_times_itags)] = 2
+        cat_make = cat_make.astype(np.int32)
+        data = pd.DataFrame(
+            {"X Value": compute_times_base, "Y Value": compute_times_itags, "Category": cat_make})
+        groups = data.groupby("Category")
+        colors = [(0, 0.8, 0, 0.5), (0.4, 0.4, 0.4, 0.8), (0.8, 0, 0, 0.5)]
+        color_map = []
+        for i in cat_make:
+            color_map.append(colors[i])
+
+        # for name, group in groups:
+        #    ax[2].scatter(group["Y Value"], group["X Value"], label=r'E-ITAGS $\equiv$ ITAGS' if name == 1 else r'E-ITAGS $\succ$ ITAGS',
+        #                  color=colors[name])
+
+        ax[2].scatter(compute_times_itags, compute_times_base, c=color_map, label=r'E-ITAGS $\prec$ ITAGS')
+        ax[2].set_xlabel('ITAGS')
+        ax[2].set_title(f'Computation Time (Unit: s)')
+        ax[2].set_ylabel('E-ITAGS')
+        ax[2].set_xlim(0, 1200)
+        ax[2].set_ylim(0, 1200)
+    
+        xy_line = np.arange(0, 1200)
+        ax[2].plot(xy_line, '#bbbbbb', ls="--")
+        ax[2].legend(loc="upper right", frameon=True)
 
     fig.tight_layout()
 
