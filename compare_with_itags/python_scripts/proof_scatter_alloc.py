@@ -36,7 +36,7 @@ def main():
     plt.rcParams["figure.autolayout"] = True
 
     fig, ax = plt.subplots(1, 1, figsize=(5, 4))
-    plt.suptitle(f"Validation of Bounds on Allocation Quality", x=0.55, y=0.97)
+    plt.suptitle(f"Validation of Bounds on Allocation Efficacy", x=0.55, y=0.92)
     # ax.set_xlabel('Alpha Value')
     ax.set_xlabel(r"$\alpha$ value")
     ax.set_ylabel(r'Normalized Allocation Optimality Gap')
