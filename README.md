@@ -15,8 +15,6 @@ License ([click here](https://www.gurobi.com/academia/academic-program-and-licen
 associated ```gurobi.lic``` file in ```docker/gurobi```. 
 You are responsible for your own gurobi license.
 
-
-
 # Citations
 
 ### [Q-ITAGS: Quality-Optimized Spatio-Temporal Heterogeneous Task Allocation with a Time Budget](https://arxiv.org/abs/2404.07902)
